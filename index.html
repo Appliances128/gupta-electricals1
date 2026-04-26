@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gupta Electricals</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#f4f6f9; }
+
+/* HEADER */
+header {
+  background:#79c7ec;
+  padding:10px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+/* BRAND */
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand img { height:45px; }
+
+/* MENU BUTTON */
+.menu-btn {
+  display:none;
+  font-size:24px;
+  cursor:pointer;
+}
+
+/* NAVBAR */
+nav {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+nav a {
+  text-decoration:none;
+  color:#000;
+  font-weight:bold;
+}
+
+.search-box {
+  padding:6px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+              url('https://via.placeholder.com/1400x500');
+  background-size:cover;
+  color:white;
+  text-align:center;
+  padding:70px 20px;
+}
+
+/* SECTION */
+.section { padding:30px 15px; max-width:1200px; margin:auto; }
+
+h2 { text-align:center; margin-bottom:20px; }
+
+/* PRODUCTS */
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+.card {
+  background:white;
+  border-radius:10px;
+  padding:10px;
+  text-align:center;
+}
+
+.card img {
+  width:100%;
+  height:150px;
+  object-fit:cover;
+}
+
+/* BUTTON */
+button {
+  margin-top:8px;
+  background:#25D366;
+  color:white;
+  border:none;
+  padding:8px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* BRANDS */
+.brands {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.brand-box {
+  background:#8897a8;
+  padding:10px;
+  border-radius:6px;
+}
+
+/* WHY */
+.why {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+.why-box {
+  background:#f0f63e;
+  padding:15px;
+  border-radius:10px;
+}
+
+/* CONTACT */
+.contact {
+  background:#7be0c3;
+  padding:20px;
+  text-align:center;
+}
+
+/* FOOTER */
+footer {
+  background:#0b4c91;
+  color:white;
+  text-align:center;
+  padding:10px;
+}
+
+/* FLOAT BUTTONS */
+.whatsapp, .call {
+  position:fixed;
+  right:10px;
+  padding:10px;
+  border-radius:50px;
+  color:white;
+  text-decoration:none;
+}
+.whatsapp { bottom:60px; background:#25D366; }
+.call { bottom:15px; background:#ff5722; }
+
+/* MOBILE */
+@media (max-width:768px){
+
+  .menu-btn { display:block; }
+
+  nav {
+    display:none;
+    flex-direction:column;
+    width:100%;
+    margin-top:10px;
+  }
+
+  nav.active { display:flex; }
+
+  .products {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .card img { height:120px; }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logo.png">
+    <h2>RADHA MADHAV</h2>
+  </div>
+
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+  <nav id="menu">
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Brands</a>
+    <a href="#">Contact</a>
+    <input type="text" placeholder="Search..." class="search-box">
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Gupta Electricals & Home Appliances</h1>
+  <p>2000 से भरोसेमंद सेवा | Best Price | Bulk Supply</p>
+</div>
+
+<div class="section">
+<h2>Our Products</h2>
+
+<div class="products">
+
+<div class="card"><img src="wires.png"><h3>Wires</h3><button onclick="order('Wires')">Enquire</button></div>
+<div class="card"><img src="bulb.jpg"><h3>Lighting</h3><button onclick="order('Lighting')">Enquire</button></div>
+<div class="card"><img src="switch.png"><h3>Switches</h3><button onclick="order('Switches')">Enquire</button></div>
+<div class="card"><img src="fan.jpg"><h3>Fans</h3><button onclick="order('Fans')">Enquire</button></div>
+<div class="card"><img src="induction.jpg"><h3>Induction</h3><button onclick="order('Induction')">Enquire</button></div>
+<div class="card"><img src="iron.jpg"><h3>Iron</h3><button onclick="order('Iron')">Enquire</button></div>
+<div class="card"><img src="exhaust.jpg"><h3>Exhaust Fan</h3><button onclick="order('Exhaust')">Enquire</button></div>
+<div class="card"><img src="heater.png"><h3>Heater</h3><button onclick="order('Heater')">Enquire</button></div>
+<div class="card"><img src="PVC Pipe.png"><h3>PVC Pipe</h3><button onclick="order('PVC Pipe')">Enquire</button></div>
+<div class="card"><img src="concealed-panel-light.jpg"><h3>LED Panel</h3><button onclick="order('LED Panel')">Enquire</button></div>
+<div class="card"><img src="Kettle.png"><h3>Kettle</h3><button onclick="order('Kettle')">Enquire</button></div>
+<div class="card"><img src="MCB.png"><h3>MCB</h3><button onclick="order('MCB')">Enquire</button></div>
+<div class="card"><img src="And lot more.png"><h3>And More</h3><button onclick="order('More Products')">Enquire</button></div>
+
+</div>
+</div>
+
+<div class="section">
+  <h2>Why Choose Us / हमें क्यों चुनें</h2>
+
+  <div class="why">
+
+    <div class="why-box">
+      <h3>Since 2000</h3>
+      <p>25+ साल का अनुभव और भरोसा</p>
+    </div>
+
+    <div class="why-box">
+      <h3>Best Wholesale Price</h3>
+      <p>हमेशा सही रेट और bulk में फायदा</p>
+    </div>
+
+    <div class="why-box">
+      <h3>Trusted Brands</h3>
+      <p>सिर्फ quality products उपलब्ध</p>
+    </div>
+
+    <div class="why-box">
+      <h3>Fast Service</h3>
+      <p>जल्दी response और आसान order process</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <h2>Brands We Deal With / हमारे ब्रांड्स</h2>
+
+  <div class="brands">
+    <div class="brand">Havells</div>
+    <div class="brand">GreatWhite</div>
+    <div class="brand">Gourav</div>
+    <div class="brand">RR</div>
+    <div class="brand">Samaksh</div>
+    <div class="brand">Usha</div>
+    <div class="brand">Bajaj</div>
+  </div>
+</div>
+
+<div class="contact">
+  <h2>Contact Us / संपर्क करें</h2>
+  <p><b>Owner:</b> Anurag Gupta (Annu)</p>
+  <p><b>Phone:</b> 8630606192</p>
+  <p><b>Address:</b> Bisauli, Badaun, Uttar Pradesh</p>
+  <p><b>Wholesale – Dealers Welcome</b></p>
+</div>
+
+<footer>© 2026 Gupta Electricals | All rights reserved </footer>
+
+<a class="whatsapp" href="https://wa.me/918630606192">WhatsApp</a>
+<a class="call" href="tel:8630606192">Call</a>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+
+function order(product){
+  let phone = "918630606192";
+  let msg = "Hello, I want to enquire about " + product;
+  window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>
